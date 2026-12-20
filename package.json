@@ -1,0 +1,25 @@
+{
+  "name": "@local/dsh-ios-fixes",
+  "version": "1.0.0",
+  "description": "Fix touch scrolling and Home Screen top-bar blur in DSH Web.",
+  "type": "module",
+  "engines": { "dsh": "^0.3.0-rc.2" },
+  "scripts": {
+    "build": "pnpm dlx esbuild@0.25.12 client.js --bundle --outfile=runtime/client.js"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./runtime/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "runtime/client.js", "cordis.patch.yml", "locale", "icon.svg"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-chat"]
+    }
+  }
+}

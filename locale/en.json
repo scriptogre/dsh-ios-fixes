@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "iOS fixes",
+    "description": "Keeps chat steady during swipes and removes top-bar blur in the iOS Home Screen app."
+  }
+}
